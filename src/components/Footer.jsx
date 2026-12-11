@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiMail, FiHeart, FiPhone } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiMail, FiHeart } from 'react-icons/fi';
 import { SiLeetcode } from 'react-icons/si';
 import { useTheme } from '../context/ThemeContext';
 import { personalInfo } from '../data/profile';

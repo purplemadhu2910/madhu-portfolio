@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { HiOutlineAcademicCap, HiOutlineLightBulb, HiOutlineCode, HiOutlineBookOpen } from 'react-icons/hi';
-import { SiLeetcode, SiGithub } from 'react-icons/si';
+import { HiOutlineBookOpen } from 'react-icons/hi';
+import { SiGithub } from 'react-icons/si';
 import { FiExternalLink } from 'react-icons/fi';
 import { Compass, Sparkles } from 'lucide-react';
 import AnimatedSection from './AnimatedSection';
@@ -88,7 +88,7 @@ export default function About() {
             {/* Left Column */}
             <AnimatedSection className="lg:col-span-5 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-100 border border-rose-200 text-rose-800 text-xs font-semibold uppercase tracking-wider">
-                <HiOutlineCompass className="w-4 h-4 text-rose-600" />
+                <Compass className="w-4 h-4 text-rose-600" />
                 About Me
               </div>
 
@@ -121,7 +121,7 @@ export default function About() {
 
               {/* Personal Note */}
               <div className="p-4 bg-[#FAF2DA] border border-[#1D1D1F]/10 rounded-xl flex items-start gap-3">
-                <FiSparkles className="w-5 h-5 text-[#C85A32] shrink-0 mt-0.5" />
+                <Sparkles className="w-5 h-5 text-[#C85A32] shrink-0 mt-0.5" />
                 <p className="font-handwriting text-xl text-[#1D1D1F] leading-snug font-semibold">
                   "I believe code should solve real everyday friction — elegant logic combined with thoughtful design."
                 </p>

@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring, useMotionValue } from 'framer-motion';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
-import LandingPage from './components/LandingPage';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';

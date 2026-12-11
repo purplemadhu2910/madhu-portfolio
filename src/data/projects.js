@@ -1,19 +1,33 @@
 export const projectsData = [
+  // 1. LEXASSIST
   {
     id: 'lexassist',
     category: 'AI/ML',
     featured: true,
-    title: 'LexAssist',
-    subtitle: 'AI-Powered Legal Assistant Platform',
-    shortDescription: 'An intelligent legal assistant leveraging RAG to answer complex tax and legal queries. Built with FastAPI backend, vector search, and a modern React frontend.',
-    description: 'LexAssist is an end-to-end legal intelligence system designed to streamline document search, statutory analysis, and legal query resolution using Retrieval-Augmented Generation (RAG). It enables users to upload complex legal files and ask domain-specific questions with precise citation mapping.',
+    title: 'LexAssist – AI-Powered Legal & Tax Assistant',
+    subtitle: 'RAG-Based Legal & Tax Document Assistant',
+    shortDescription:
+      'An AI-powered legal and tax document assistant using Retrieval-Augmented Generation (RAG) to analyze legal documents and provide contextual multilingual answers.',
+    description:
+      'An AI-powered legal and tax document assistant using Retrieval-Augmented Generation (RAG) to analyze legal documents, retrieve relevant information, and provide contextual answers in multiple languages.',
     highlights: [
-      'Retrieval-Augmented Generation (RAG) using ChromaDB vector database',
-      'FastAPI async backend providing low-latency document query API',
-      'Multi-language response support (English, Hindi, Marathi, etc.)',
-      'Document parsing for PDF, DOCX, and text formats with instant summaries'
+      'Hybrid retrieval pipeline combining FAISS vector search and BM25',
+      'Sentence Transformers embeddings paired with Groq LLM inference',
+      'FastAPI backend with SQLite persistence and a React frontend',
+      'Contextual legal and tax question answering across multiple languages'
     ],
-    technologies: ['Python', 'FastAPI', 'React', 'OpenAI', 'ChromaDB', 'RAG'],
+    technologies: [
+      'Python',
+      'FastAPI',
+      'React',
+      'Groq LLM',
+      'FAISS',
+      'BM25',
+      'Sentence Transformers',
+      'RAG',
+      'SQLite',
+      'NLP'
+    ],
     githubUrl: 'https://github.com/purplemadhu2910/lexassist',
     liveUrl: 'https://lexassist-1paa.onrender.com/',
     accent: {
@@ -21,173 +35,234 @@ export const projectsData = [
       to: '#6366f1',
       glow: 'rgba(124,58,237,0.25)',
       border: 'rgba(124,58,237,0.3)',
-      badge: { bg: 'rgba(124,58,237,0.12)', text: '#a78bfa', border: 'rgba(124,58,237,0.25)' }
+      badge: {
+        bg: 'rgba(124,58,237,0.12)',
+        text: '#a78bfa',
+        border: 'rgba(124,58,237,0.25)'
+      }
     },
     lightAccent: 'rose',
     imageBg: 'bg-rose-50'
   },
+
+  // 2. VEHICLE COST PREDICTION
+  {
+    id: 'vehicle-cost-prediction',
+    category: 'AI/ML',
+    featured: false,
+    title: 'Vehicle Transportation Cost Prediction (VCP)',
+    subtitle: 'ML Logistics Cost Estimator & Route Dashboard',
+    shortDescription:
+      'Developed during my L&T internship, this ML application predicts vehicle transportation unit rates with Gradient Boosting, an interactive Streamlit dashboard, and route visualization.',
+    description:
+      'Developed during my L&T internship, this machine learning application predicts vehicle transportation unit rates using historical logistics data, vehicle specifications, distance, and transportation parameters. Features a Gradient Boosting model, interactive Streamlit dashboard, and route visualization.',
+    highlights: [
+      'Predicts vehicle transportation unit rates from historical logistics data and vehicle specs',
+      'Evaluated Gradient Boosting Regressor and Random Forest models with Scikit-learn',
+      'Interactive Streamlit dashboard for live rate prediction and parameter exploration',
+      'Geospatial route visualization powered by Folium and OpenStreetMap'
+    ],
+    technologies: [
+      'Python',
+      'Pandas',
+      'NumPy',
+      'Scikit-learn',
+      'Gradient Boosting Regressor',
+      'Random Forest',
+      'Machine Learning',
+      'Streamlit',
+      'Folium',
+      'OpenStreetMap'
+    ],
+    githubUrl: 'https://github.com/purplemadhu2910/VCP',
+    liveUrl: '',
+    accent: {
+      from: '#0891b2',
+      to: '#0d9488',
+      glow: 'rgba(8,145,178,0.25)',
+      border: 'rgba(8,145,178,0.3)',
+      badge: {
+        bg: 'rgba(8,145,178,0.12)',
+        text: '#67e8f9',
+        border: 'rgba(8,145,178,0.25)'
+      }
+    },
+    lightAccent: 'cyan',
+    imageBg: 'bg-cyan-50'
+  },
+
+  // 3. AI RESUME SCREENING SYSTEM
   {
     id: 'resume-screener',
     category: 'Web Dev',
     featured: false,
-    title: 'Resume Screener',
-    subtitle: 'AI-Powered Resume Analyzer',
-    shortDescription: 'AI-powered resume vs job description compatibility analyzer using TF-IDF and Cosine Similarity. Features drag-and-drop upload, score ring, and skill matching.',
-    description: 'A automated resume screening tool that quantifies candidate-job alignment using Natural Language Processing. Calculates similarity scores, highlights keyword gaps, and recommends targeted improvements.',
+    title: 'AI Resume Screening System',
+    subtitle: 'NLP-Based Resume & Job Matching App',
+    shortDescription:
+      'An AI-powered resume screening application that analyzes resumes against job descriptions using NLP, extracts relevant skills, and evaluates keyword similarity.',
+    description:
+      'An AI-powered resume screening application that analyzes resumes against job descriptions using Natural Language Processing. Extracts relevant skills, evaluates keyword similarity, and helps identify suitable candidates through automated resume matching.',
     highlights: [
-      'TF-IDF Vectorization & Cosine Similarity score calculation',
-      'Drag-and-drop PDF resume & job description parser',
-      'Matched vs missing skill breakdown reports',
-      'Actionable recommendations to optimize resume keywords'
+      'TF-IDF vectorization and Cosine Similarity scoring via Scikit-learn',
+      'Automated skill extraction and keyword similarity evaluation against job descriptions',
+      'Flask backend API paired with an interactive React frontend',
+      'Streamlines candidate shortlisting through automated resume matching'
     ],
-    technologies: ['React', 'Flask', 'Python', 'TF-IDF', 'Cosine Similarity', 'Tailwind CSS'],
+    technologies: [
+      'Python',
+      'NLP',
+      'TF-IDF',
+      'Cosine Similarity',
+      'Scikit-learn',
+      'Machine Learning',
+      'Flask',
+      'React'
+    ],
     githubUrl: 'https://github.com/purplemadhu2910/resume-screener',
-    liveUrl: null,
+    liveUrl: '',
     accent: {
-      from: '#16a34a',
-      to: '#15803d',
-      glow: 'rgba(22,163,74,0.2)',
-      border: 'rgba(74,222,128,0.25)',
-      badge: { bg: 'rgba(74,222,128,0.1)', text: '#4ade80', border: 'rgba(74,222,128,0.22)' }
-    },
-    lightAccent: 'sage',
-    imageBg: 'bg-sage-50'
-  },
-  {
-    id: 'upi-fraud-detection',
-    category: 'AI/ML',
-    featured: false,
-    title: 'UPI Fraud Detection',
-    subtitle: 'ML-Based Transaction Classifier',
-    shortDescription: 'ML model to detect fraudulent UPI transactions using classification techniques, feature engineering, and data preprocessing on real-world financial datasets.',
-    description: 'Real-time financial anomaly classifier built to prevent UPI transaction fraud. Implements class-imbalance techniques, feature scaling, and multi-model evaluation to flag suspicious digital payments.',
-    highlights: [
-      'Supervised classification models (Random Forest, XGBoost)',
-      'Feature engineering for transaction frequency & volume spikes',
-      'Interactive Web GUI built with Streamlit for live testing',
-      'High precision & recall optimization on imbalanced datasets'
-    ],
-    technologies: ['Python', 'Pandas', 'Scikit-learn', 'Streamlit'],
-    githubUrl: 'https://github.com/purplemadhu2910/upi_fraud_detection',
-    liveUrl: 'https://upifrauddetection.streamlit.app/',
-    accent: {
-      from: '#0891b2',
+      from: '#059669',
       to: '#0d9488',
-      glow: 'rgba(8,145,178,0.2)',
-      border: 'rgba(34,211,238,0.25)',
-      badge: { bg: 'rgba(34,211,238,0.1)', text: '#22d3ee', border: 'rgba(34,211,238,0.2)' }
+      glow: 'rgba(5,150,105,0.25)',
+      border: 'rgba(5,150,105,0.3)',
+      badge: {
+        bg: 'rgba(5,150,105,0.12)',
+        text: '#6ee7b7',
+        border: 'rgba(5,150,105,0.25)'
+      }
     },
-    lightAccent: 'warm',
-    imageBg: 'bg-amber-50'
+    lightAccent: 'emerald',
+    imageBg: 'bg-emerald-50'
   },
+
+  // 4. TRADING ECONOMICS DATA EXTRACTION - L&T
   {
-    id: 'sign-language-recognition',
+    id: 'economic-data-extraction',
+    category: 'Data & Automation',
+    featured: false,
+    title: 'Economic Data Extraction & Monitoring',
+    subtitle: 'Automated Trading Economics Scraping Pipeline',
+    shortDescription:
+      'Python-based data extraction solution to collect economic indicators and currency exchange rates from Trading Economics and store structured outputs in Excel.',
+    description:
+      'Developed a Python-based data extraction solution to collect economic indicators and financial information from Trading Economics, including currency exchange rates. Automated data processing and structured storage into Excel spreadsheets for further analysis.',
+    highlights: [
+      'Automated web scraping of economic indicators and currency exchange rates using Requests and BeautifulSoup',
+      'Cleaned and structured extracted financial datasets with Pandas',
+      'Exported formatted reports directly to Excel spreadsheets via OpenPyXL',
+      'Built during L&T internship to streamline recurring economic monitoring'
+    ],
+    technologies: [
+      'Python',
+      'Web Scraping',
+      'Requests',
+      'BeautifulSoup',
+      'Pandas',
+      'OpenPyXL',
+      'Excel',
+      'Data Processing'
+    ],
+    githubUrl: '',
+    liveUrl: '',
+    accent: {
+      from: '#2563eb',
+      to: '#4f46e5',
+      glow: 'rgba(37,99,235,0.25)',
+      border: 'rgba(37,99,235,0.3)',
+      badge: {
+        bg: 'rgba(37,99,235,0.12)',
+        text: '#93c5fd',
+        border: 'rgba(37,99,235,0.25)'
+      }
+    },
+    lightAccent: 'blue',
+    imageBg: 'bg-blue-50'
+  },
+
+  // 5. AI-POWERED TEAMS CHATBOT - L&T
+  {
+    id: 'ai-teams-chatbot',
     category: 'AI/ML',
     featured: false,
-    title: 'Sign Language Recognition',
-    subtitle: 'Real-Time Gesture Detection System',
-    shortDescription: 'Real-time sign language recognition using MediaPipe hand landmarks and a trained ML classifier to identify ASL gestures from webcam input.',
-    description: 'Computer Vision application translating American Sign Language (ASL) gestures into text in real time. Tracks 21 3D hand landmark coordinates via MediaPipe for precise gesture prediction.',
+    title: 'AI-Powered Teams Chatbot',
+    subtitle: 'Hybrid-RAG Internal Knowledge Assistant',
+    shortDescription:
+      'Designed an internal knowledge assistant for Microsoft Teams using hybrid RAG combining BM25 keyword search and semantic search over internal documents.',
+    description:
+      'Designed an AI-powered internal knowledge assistant concept for Microsoft Teams using Retrieval-Augmented Generation. Explored a hybrid retrieval architecture combining BM25 keyword search and semantic search to retrieve relevant information from internal documents and generate contextual responses.',
     highlights: [
-      '21-Point 3D hand landmark tracking using MediaPipe Hands',
-      'Custom trained gesture classifier using Scikit-learn',
-      'Real-time webcam video stream processing via OpenCV',
-      'Database logging for user history and gesture vocabulary'
+      'Hybrid retrieval architecture combining BM25 keyword search and semantic vector embeddings',
+      'FastAPI service layer for document retrieval and LLM response generation',
+      'Designed for querying internal manuals and organizational knowledge bases',
+      'Contextual response generation grounded in retrieved internal documentation'
     ],
-    technologies: ['Python', 'MediaPipe', 'OpenCV', 'Scikit-learn', 'SQLite'],
-    githubUrl: 'https://github.com/purplemadhu2910/gesture-detection',
-    liveUrl: null,
-    accent: {
-      from: '#4f46e5',
-      to: '#7c3aed',
-      glow: 'rgba(99,102,241,0.2)',
-      border: 'rgba(99,102,241,0.28)',
-      badge: { bg: 'rgba(99,102,241,0.12)', text: '#818cf8', border: 'rgba(99,102,241,0.25)' }
-    },
-    lightAccent: 'rose',
-    imageBg: 'bg-rose-50'
-  },
-  {
-    id: 'air-math-whiteboard',
-    category: 'AI/ML',
-    featured: false,
-    title: 'Air Math Whiteboard',
-    subtitle: 'Gesture-Controlled Math Solver',
-    shortDescription: 'Draw math expressions in the air via webcam. A CNN model recognizes handwritten digits and operators to evaluate expressions in real time.',
-    description: 'Interactive touchless whiteboard application. Users draw mathematical expressions in the air using finger tracking, which are captured, segmented, and evaluated by a Convolutional Neural Network.',
-    highlights: [
-      'Touchless finger drawing via computer vision tracking',
-      'CNN digit and math operator recognition model',
-      'Real-time expression parser and evaluator',
-      'Canvas reset and gesture command triggers'
+    technologies: [
+      'Python',
+      'FastAPI',
+      'RAG',
+      'BM25',
+      'Semantic Search',
+      'Vector Embeddings',
+      'LLMs',
+      'NLP'
     ],
-    technologies: ['Python', 'TensorFlow', 'OpenCV', 'MediaPipe', 'CNN'],
-    githubUrl: 'https://github.com/purplemadhu2910',
-    liveUrl: null,
+    githubUrl: 'https://github.com/purplemadhu2910/RAG-Based-ChatBot-UserManual',
+    liveUrl: '',
     accent: {
-      from: '#db2777',
-      to: '#e11d48',
-      glow: 'rgba(219,39,119,0.2)',
-      border: 'rgba(236,72,153,0.25)',
-      badge: { bg: 'rgba(236,72,153,0.1)', text: '#f472b6', border: 'rgba(236,72,153,0.22)' }
+      from: '#7c3aed',
+      to: '#4f46e5',
+      glow: 'rgba(124,58,237,0.25)',
+      border: 'rgba(124,58,237,0.3)',
+      badge: {
+        bg: 'rgba(124,58,237,0.12)',
+        text: '#a78bfa',
+        border: 'rgba(124,58,237,0.25)'
+      }
     },
-    lightAccent: 'sage',
-    imageBg: 'bg-sage-50'
+    lightAccent: 'violet',
+    imageBg: 'bg-violet-50'
   },
+
+  // 6. ALGORITHM VISUALIZER
   {
     id: 'algorithm-visualizer',
     category: 'Web Dev',
     featured: false,
     title: 'Algorithm Visualizer',
-    subtitle: 'Interactive Sorting & Searching',
-    shortDescription: 'Interactive web app to visualize sorting and searching algorithms step-by-step with speed controls. Supports Bubble, Quick, Merge Sort, Binary Search and more.',
-    description: 'Educational web application demonstrating core algorithmic operations visually. Helps students and developers build intuitive understanding of time & space complexities.',
+    subtitle: 'Interactive Sorting & Searching Step Tracer',
+    shortDescription:
+      'An interactive, dependency-free web application built with vanilla HTML, CSS, and JavaScript that visualizes sorting and searching algorithms step by step on custom user inputs.',
+    description:
+      'An interactive, dependency-free web application built with vanilla HTML5, CSS3, and ES6+ JavaScript that demonstrates how common sorting and searching algorithms execute step by step on user-provided integers, complete with execution traces and complexity summaries.',
     highlights: [
-      'Interactive visual array animation step-by-step',
-      'Sorting algorithms: Bubble, Selection, Insertion, Quick, Merge Sort',
-      'Searching algorithms: Linear & Binary Search',
-      'Customizable array size, animation speed, and random array generation'
+      'Sorting algorithms: Bubble, Selection, Insertion, Quick, and Merge Sort',
+      'Searching algorithms: Linear Search, Binary Search, BFS, and DFS on a Binary Search Tree (BST)',
+      'Step-by-step execution trace logging comparisons, swaps, partitions, merges, and node visits',
+      'End-of-run summary cards covering time/space complexity, use cases, and trade-offs with zero dependencies'
     ],
-    technologies: ['React.js', 'JavaScript', 'CSS'],
+    technologies: [
+      'HTML5',
+      'CSS3',
+      'JavaScript (ES6+)',
+      'Data Structures & Algorithms',
+      'Binary Search Tree'
+    ],
     githubUrl: 'https://github.com/purplemadhu2910/algorithm_visualizer',
     liveUrl: 'https://purplemadhu2910.github.io/algorithm_visualizer/',
     accent: {
-      from: '#059669',
-      to: '#0d9488',
-      glow: 'rgba(5,150,105,0.2)',
-      border: 'rgba(52,211,153,0.25)',
-      badge: { bg: 'rgba(52,211,153,0.1)', text: '#34d399', border: 'rgba(52,211,153,0.22)' }
+      from: '#d97706',
+      to: '#ea580c',
+      glow: 'rgba(217,119,6,0.25)',
+      border: 'rgba(217,119,6,0.3)',
+      badge: {
+        bg: 'rgba(217,119,6,0.12)',
+        text: '#fbbf24',
+        border: 'rgba(217,119,6,0.25)'
+      }
     },
-    lightAccent: 'sage',
-    imageBg: 'bg-sage-50'
-  },
-  {
-    id: 'rainfall-prediction',
-    category: 'AI/ML',
-    featured: false,
-    title: 'Rainfall Prediction',
-    subtitle: 'ML Regression on Weather Data',
-    shortDescription: 'Predicted rainfall using multiple ML regression models on historical weather data. Includes EDA, feature selection, model comparison, and visualization.',
-    description: 'Meteorological predictive model estimating precipitation levels using historical atmospheric telemetry data (temperature, humidity, wind speed, pressure).',
-    highlights: [
-      'Exploratory Data Analysis (EDA) on weather telemetry datasets',
-      'Model benchmarks: Linear Regression, Random Forest, Decision Trees',
-      'Feature importance analysis & correlation heatmaps',
-      'Evaluation via RMSE, MAE, and R² score metrics'
-    ],
-    technologies: ['Python', 'Pandas', 'Scikit-learn', 'Matplotlib'],
-    githubUrl: 'https://github.com/purplemadhu2910/ml_rainfall_prediction',
-    liveUrl: null,
-    accent: {
-      from: '#0284c7',
-      to: '#0ea5e9',
-      glow: 'rgba(2,132,199,0.2)',
-      border: 'rgba(56,189,248,0.25)',
-      badge: { bg: 'rgba(56,189,248,0.1)', text: '#38bdf8', border: 'rgba(56,189,248,0.22)' }
-    },
-    lightAccent: 'warm',
+    lightAccent: 'amber',
     imageBg: 'bg-amber-50'
   }
 ];
 
-export const projectCategories = ['All', 'AI/ML', 'Web Dev'];
+export const projectCategories = ['All', 'AI/ML', 'Web Dev', 'Data & Automation'];

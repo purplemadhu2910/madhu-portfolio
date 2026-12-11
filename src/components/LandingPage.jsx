@@ -107,7 +107,7 @@ export default function LandingPage({ onEnterPortfolio }) {
             {/* Tag badge */}
             <motion.div variants={itemVariants} className="inline-flex items-center gap-2 mb-4">
               <span className="bg-[#a8f0d0] border-2 border-black px-3.5 py-1 rounded-lg text-xs font-bold uppercase tracking-widest shadow-[2px_2px_0px_0px_#000] flex items-center gap-1.5">
-                <FiSparkles className="text-black" /> 01 / INTRO
+                <HiSparkles className="text-black" /> 01 / INTRO
               </span>
               <span className="bg-[#e4d4ff] border-2 border-black px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0px_0px_#000]">
                 INDIA

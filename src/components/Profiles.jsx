@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiMail, FiArrowUpRight, FiGlobe, FiCode, FiTerminal } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiMail, FiArrowUpRight, FiGlobe } from 'react-icons/fi';
 import { SiLeetcode, SiHackerrank } from 'react-icons/si';
 import AnimatedSection from './AnimatedSection';
 import { useTheme } from '../context/ThemeContext';

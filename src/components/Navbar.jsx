@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiSun, FiMoon, FiMenu, FiX, FiFileText } from 'react-icons/fi';
+import { FiMenu, FiX, FiFileText } from 'react-icons/fi';
 import { useTheme } from '../context/ThemeContext';
 import { personalInfo } from '../data/profile';
 
@@ -13,8 +13,8 @@ const navLinks = [
   { name: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar({ onGoIntro }) {
-  const { theme, toggleTheme } = useTheme();
+export default function Navbar() {
+  const { theme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 

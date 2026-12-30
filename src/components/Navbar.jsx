@@ -6,6 +6,7 @@ import { personalInfo } from '../data/profile';
 
 const navLinks = [
   { name: 'About', href: '#about' },
+  { name: 'Experience', href: '#experience' },
   { name: 'Skills', href: '#skills' },
   { name: 'Projects', href: '#projects' },
   { name: 'Certificates', href: '#certificates' },
@@ -99,8 +100,8 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-7">
-          <ul className="flex items-center gap-6 text-sm font-medium">
+        <nav className="hidden lg:flex items-center gap-6">
+          <ul className="flex items-center gap-5 xl:gap-6 text-sm font-medium">
             {navLinks.map((link) => (
               <li key={link.name}>
                 <a
@@ -138,8 +139,8 @@ export default function Navbar() {
           </a>
         </nav>
 
-        {/* Mobile controls */}
-        <div className="flex items-center gap-3 md:hidden">
+        {/* Mobile/Tablet controls */}
+        <div className="flex items-center gap-3 lg:hidden">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className={`p-2 rounded-xl transition-colors ${
@@ -160,7 +161,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className={`md:hidden overflow-hidden border-b px-6 py-5 ${
+            className={`lg:hidden overflow-hidden border-b px-6 py-5 ${
               theme === 'dark'
                 ? 'bg-[#060912] border-white/10'
                 : 'bg-[#FAF8F5] border-[#1D1D1F]/10'

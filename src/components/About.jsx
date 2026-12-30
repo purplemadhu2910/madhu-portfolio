@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { HiOutlineBookOpen } from 'react-icons/hi';
 import { SiGithub } from 'react-icons/si';
@@ -11,13 +11,12 @@ import profileImg from '../assets/madhu_profile.png';
 
 function useCountUp(target, duration = 1500) {
   const [count, setCount] = useState(0);
-  const started = useRef(false);
   const numeric = parseFloat(target);
   const decimals = target?.toString().includes('.') ? target.toString().split('.')[1].length : 0;
 
   useEffect(() => {
-    if (started.current || isNaN(numeric)) return;
-    started.current = true;
+    if (isNaN(numeric)) return;
+    let frameId;
     const t0 = performance.now();
     const tick = (now) => {
       const p = Math.min((now - t0) / duration, 1);
@@ -27,9 +26,12 @@ function useCountUp(target, duration = 1500) {
       } else {
         setCount(Math.floor(val));
       }
-      if (p < 1) requestAnimationFrame(tick);
+      if (p < 1) {
+        frameId = requestAnimationFrame(tick);
+      }
     };
-    requestAnimationFrame(tick);
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
   }, [numeric, duration, decimals]);
   return isNaN(numeric) ? target : count;
 }
@@ -66,18 +68,25 @@ export default function About() {
   const [githubStats, setGithubStats] = useState({ repos: 10, followers: 0, loading: true });
 
   useEffect(() => {
-    fetch('https://api.github.com/users/purplemadhu2910')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.public_repos !== undefined) {
-          setGithubStats({
-            repos: data.public_repos,
-            followers: data.followers,
-            loading: false,
-          });
-        }
+    const controller = new AbortController();
+    fetch('https://api.github.com/users/purplemadhu2910', { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error('Failed to load GitHub stats');
+        return res.json();
       })
-      .catch(() => setGithubStats((prev) => ({ ...prev, loading: false })));
+      .then((data) => {
+        setGithubStats({
+          repos: data.public_repos ?? 10,
+          followers: data.followers ?? 0,
+          loading: false,
+        });
+      })
+      .catch((err) => {
+        if (err.name !== 'AbortError') {
+          setGithubStats((prev) => ({ ...prev, loading: false }));
+        }
+      });
+    return () => controller.abort();
   }, []);
 
   if (theme === 'light') {

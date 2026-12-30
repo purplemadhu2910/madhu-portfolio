@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiGithub, FiExternalLink, FiX } from 'react-icons/fi';
 import { HiSparkles } from 'react-icons/hi';
@@ -5,42 +6,59 @@ import { useTheme } from '../context/ThemeContext';
 
 export default function ProjectDetailsModal({ project, onClose }) {
   const { theme } = useTheme();
-
-  if (!project) return null;
-
   const isDark = theme === 'dark';
+
+  useEffect(() => {
+    if (!project) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [project, onClose]);
 
   return (
     <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        onClick={onClose}
-        className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md"
-      >
+      {project && (
         <motion.div
-          initial={{ scale: 0.92, opacity: 0, y: 20 }}
-          animate={{ scale: 1, opacity: 1, y: 0 }}
-          exit={{ scale: 0.92, opacity: 0, y: 20 }}
-          onClick={(e) => e.stopPropagation()}
-          className={`relative w-full max-w-2xl rounded-2xl overflow-hidden p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto ${
-            isDark
-              ? 'bg-[#0a0e1a] border border-white/10 text-[#f0f2f5]'
-              : 'bg-[#FAF8F5] border border-[#1D1D1F]/20 text-[#1D1D1F]'
-          }`}
+          key="project-modal-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md"
         >
-          {/* Close Button */}
-          <button
-            onClick={onClose}
-            className={`absolute top-5 right-5 p-2 rounded-xl transition-colors ${
+          <motion.div
+            key={project.id}
+            initial={{ scale: 0.92, opacity: 0, y: 20 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            exit={{ scale: 0.92, opacity: 0, y: 20 }}
+            onClick={(e) => e.stopPropagation()}
+            className={`relative w-full max-w-2xl rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto ${
               isDark
-                ? 'text-[#8b95a5] hover:text-white hover:bg-white/10'
-                : 'text-[#1D1D1F]/60 hover:text-[#1D1D1F] hover:bg-[#1D1D1F]/10'
+                ? 'bg-[#0a0e1a] border border-white/10 text-[#f0f2f5]'
+                : 'bg-[#FAF8F5] border border-[#1D1D1F]/20 text-[#1D1D1F]'
             }`}
           >
-            <FiX size={20} />
-          </button>
+            {/* Close Button */}
+            <button
+              onClick={onClose}
+              aria-label="Close modal"
+              className={`absolute top-5 right-5 p-2 rounded-xl transition-colors cursor-pointer ${
+                isDark
+                  ? 'text-[#8b95a5] hover:text-white hover:bg-white/10'
+                  : 'text-[#1D1D1F]/60 hover:text-[#1D1D1F] hover:bg-[#1D1D1F]/10'
+              }`}
+            >
+              <FiX size={20} />
+            </button>
 
           {/* Badges */}
           <div className="flex items-center gap-2.5">
@@ -168,8 +186,9 @@ export default function ProjectDetailsModal({ project, onClose }) {
               </a>
             )}
           </div>
+          </motion.div>
         </motion.div>
-      </motion.div>
+      )}
     </AnimatePresence>
   );
 }

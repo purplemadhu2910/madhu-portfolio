@@ -121,7 +121,7 @@ export default function Certificates() {
                       : 'bg-white border border-[#1D1D1F]/15 hover:border-[#2A493C]/40 shadow-sm hover:shadow-md'
                   }`}
                 >
-                  {isDark && <div className={`h-1 w-full bg-gradient-to-r ${styleDark.bar} -mx-5 -mt-5 mb-4`} />}
+                  {isDark && <div className={`h-1 bg-gradient-to-r ${styleDark.bar} -mx-5 -mt-5 mb-4`} />}
 
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import {
   HiOutlineAcademicCap,
@@ -130,6 +130,8 @@ export default function Journey() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const scrollRef = useRef(null);
+  const isProgrammaticScrollRef = useRef(false);
+  const scrollTimeoutRef = useRef(null);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlay, setIsAutoPlay] = useState(true);
@@ -137,18 +139,24 @@ export default function Journey() {
 
   const colorMaps = isDark ? colorMapDark : colorMapLight;
 
-  const scrollToIndex = (index) => {
-    if (!scrollRef.current) return;
+  const scrollToIndex = useCallback((index) => {
+    setCurrentIndex(index);
     const container = scrollRef.current;
+    if (!container) return;
     const targetCard = container.children[index];
-    if (targetCard) {
-      const containerLeft = container.getBoundingClientRect().left;
-      const targetLeft = targetCard.getBoundingClientRect().left;
-      const offset = targetLeft - containerLeft;
-      container.scrollBy({ left: offset, behavior: 'smooth' });
-      setCurrentIndex(index);
-    }
-  };
+    if (!targetCard) return;
+
+    isProgrammaticScrollRef.current = true;
+    clearTimeout(scrollTimeoutRef.current);
+    scrollTimeoutRef.current = setTimeout(() => {
+      isProgrammaticScrollRef.current = false;
+    }, 700);
+
+    const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+    const offset = targetCard.getBoundingClientRect().left - container.getBoundingClientRect().left;
+    const targetLeft = Math.max(0, Math.min(container.scrollLeft + offset, maxScroll));
+    container.scrollTo({ left: targetLeft, behavior: 'smooth' });
+  }, []);
 
   const handlePrev = () => {
     const nextIdx = currentIndex === 0 ? timelineData.length - 1 : currentIndex - 1;
@@ -161,7 +169,7 @@ export default function Journey() {
   };
 
   const handleScroll = () => {
-    if (!scrollRef.current) return;
+    if (isProgrammaticScrollRef.current || !scrollRef.current) return;
     const container = scrollRef.current;
     const containerLeft = container.getBoundingClientRect().left;
     const children = Array.from(container.children);
@@ -185,21 +193,17 @@ export default function Journey() {
   // Auto-slide effect (slides one card after the other)
   useEffect(() => {
     if (!isAutoPlay || isHovered) return;
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => {
-        const nextIdx = (prev + 1) % timelineData.length;
-        if (scrollRef.current && scrollRef.current.children[nextIdx]) {
-          const container = scrollRef.current;
-          const target = container.children[nextIdx];
-          const offset = target.getBoundingClientRect().left - container.getBoundingClientRect().left;
-          container.scrollBy({ left: offset, behavior: 'smooth' });
-        }
-        return nextIdx;
-      });
+    const timer = setTimeout(() => {
+      const nextIdx = (currentIndex + 1) % timelineData.length;
+      scrollToIndex(nextIdx);
     }, 4200);
 
-    return () => clearInterval(timer);
-  }, [isAutoPlay, isHovered]);
+    return () => clearTimeout(timer);
+  }, [isAutoPlay, isHovered, currentIndex, scrollToIndex]);
+
+  useEffect(() => {
+    return () => clearTimeout(scrollTimeoutRef.current);
+  }, []);
 
   return (
     <section
@@ -235,72 +239,78 @@ export default function Journey() {
 
         {/* Horizontal Timeline Progress Track (Clickable nodes) */}
         <div className="hidden md:block mb-10">
-          <div className="relative max-w-4xl mx-auto px-4">
-            {/* Base line */}
-            <div
-              className={`absolute top-4 left-8 right-8 h-0.5 ${
-                isDark ? 'bg-white/10' : 'bg-[#2A493C]/20'
-              }`}
-            />
-            {/* Active progress bar line */}
-            <div
-              className={`absolute top-4 left-8 h-0.5 transition-all duration-500 ease-out ${
-                isDark ? 'bg-gradient-to-r from-violet-500 via-cyan-500 to-indigo-500' : 'bg-[#2A493C]'
-              }`}
-              style={{
-                width: `${(currentIndex / (timelineData.length - 1)) * 100 * 0.92}%`,
-              }}
-            />
+          <div className="max-w-4xl mx-auto px-4">
+            <div className="relative">
+              {/* Base & active track spanning exact node centers */}
+              <div
+                className={`absolute top-4 h-0.5 ${
+                  isDark ? 'bg-white/10' : 'bg-[#2A493C]/20'
+                }`}
+                style={{
+                  left: `${50 / timelineData.length}%`,
+                  right: `${50 / timelineData.length}%`,
+                }}
+              >
+                <div
+                  className={`h-full transition-all duration-500 ease-out ${
+                    isDark ? 'bg-gradient-to-r from-violet-500 via-cyan-500 to-indigo-500' : 'bg-[#2A493C]'
+                  }`}
+                  style={{
+                    width: `${timelineData.length > 1 ? (currentIndex / (timelineData.length - 1)) * 100 : 0}%`,
+                  }}
+                />
+              </div>
 
-            {/* Nodes */}
-            <div className="relative flex justify-between items-start">
-              {timelineData.map((item, idx) => {
-                const isActive = currentIndex === idx;
-                const isPast = currentIndex >= idx;
-                const palette = colorMaps[item.color] || colorMaps.violet;
+              {/* Nodes */}
+              <div className="relative flex justify-between items-start">
+                {timelineData.map((item, idx) => {
+                  const isActive = currentIndex === idx;
+                  const isPast = currentIndex >= idx;
+                  const palette = colorMaps[item.color] || colorMaps.violet;
 
-                return (
-                  <button
-                    key={item.title}
-                    onClick={() => scrollToIndex(idx)}
-                    className="group flex flex-col items-center focus:outline-none transition-transform hover:scale-105"
-                  >
-                    <div
-                      className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 ${
-                        isActive
-                          ? palette.activeNode
-                          : isPast
-                          ? isDark
-                            ? 'bg-violet-500/20 text-violet-300 border border-violet-500/40'
-                            : 'bg-[#D9E6DF] text-[#2A493C] border border-[#2A493C]/40'
-                          : isDark
-                          ? 'bg-[#0f172a] text-[#6B7280] border border-white/10 hover:border-white/30'
-                          : 'bg-white text-[#1D1D1F]/50 border border-[#1D1D1F]/20'
-                      }`}
+                  return (
+                    <button
+                      key={item.title}
+                      onClick={() => scrollToIndex(idx)}
+                      className="group flex-1 min-w-0 flex flex-col items-center focus:outline-none transition-transform hover:scale-105 cursor-pointer"
                     >
-                      {idx + 1}
-                    </div>
-                    <span
-                      className={`text-xs font-bold mt-2 transition-colors ${
-                        isActive
-                          ? isDark ? 'text-violet-300' : 'text-[#2A493C]'
-                          : isDark ? 'text-[#6B7280] group-hover:text-white' : 'text-[#1D1D1F]/60 group-hover:text-[#1D1D1F]'
-                      }`}
-                    >
-                      {item.year}
-                    </span>
-                    <span
-                      className={`text-[11px] max-w-[100px] text-center truncate mt-0.5 ${
-                        isActive
-                          ? isDark ? 'text-[#E5E7EB] font-medium' : 'text-[#1D1D1F] font-semibold'
-                          : isDark ? 'text-[#6B7280]' : 'text-[#1D1D1F]/50'
-                      }`}
-                    >
-                      {item.title}
-                    </span>
-                  </button>
-                );
-              })}
+                      <div
+                        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 ${
+                          isActive
+                            ? palette.activeNode
+                            : isPast
+                            ? isDark
+                              ? 'bg-violet-500/20 text-violet-300 border border-violet-500/40'
+                              : 'bg-[#D9E6DF] text-[#2A493C] border border-[#2A493C]/40'
+                            : isDark
+                            ? 'bg-[#0f172a] text-[#6B7280] border border-white/10 hover:border-white/30'
+                            : 'bg-white text-[#1D1D1F]/50 border border-[#1D1D1F]/20'
+                        }`}
+                      >
+                        {idx + 1}
+                      </div>
+                      <span
+                        className={`text-xs font-bold mt-2 transition-colors ${
+                          isActive
+                            ? isDark ? 'text-violet-300' : 'text-[#2A493C]'
+                            : isDark ? 'text-[#6B7280] group-hover:text-white' : 'text-[#1D1D1F]/60 group-hover:text-[#1D1D1F]'
+                        }`}
+                      >
+                        {item.year}
+                      </span>
+                      <span
+                        className={`text-[11px] max-w-[110px] text-center truncate mt-0.5 ${
+                          isActive
+                            ? isDark ? 'text-[#E5E7EB] font-medium' : 'text-[#1D1D1F] font-semibold'
+                            : isDark ? 'text-[#6B7280]' : 'text-[#1D1D1F]/50'
+                        }`}
+                      >
+                        {item.title}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -396,7 +406,7 @@ export default function Journey() {
                 } ${palette.glow}`}
               >
                 {/* Top colored accent bar */}
-                <div className={`h-1.5 w-full bg-gradient-to-r ${palette.bar} -mx-6 -mt-6 mb-5`} />
+                <div className={`h-1.5 bg-gradient-to-r ${palette.bar} -mx-6 -mt-6 mb-5`} />
 
                 <div className="space-y-4">
                   {/* Card Header: Step & Year + Icon */}
@@ -409,7 +419,7 @@ export default function Journey() {
                             : 'bg-[#1D1D1F]/5 border-[#1D1D1F]/10 text-[#1D1D1F]/70'
                         }`}
                       >
-                        Step 0{idx + 1}
+                        Step {String(idx + 1).padStart(2, '0')}
                       </span>
                       <span
                         className={`inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full border ${palette.badge}`}
@@ -451,7 +461,9 @@ export default function Journey() {
                 </div>
 
                 {/* Tags at bottom */}
-                <div className="mt-5 pt-4 border-t border-white/5 flex flex-wrap gap-1.5">
+                <div className={`mt-5 pt-4 border-t flex flex-wrap gap-1.5 ${
+                  isDark ? 'border-white/5' : 'border-[#1D1D1F]/10'
+                }`}>
                   {item.tags.map((tag) => (
                     <span
                       key={tag}

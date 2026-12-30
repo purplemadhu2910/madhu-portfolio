@@ -132,6 +132,26 @@ export default function Projects() {
         </AnimatedSection>
 
         {/* Projects Grid */}
+        {filteredProjects.length === 0 ? (
+          <div className={`text-center py-14 rounded-2xl border ${
+            isDark ? 'glass border-white/8 text-[#8b95a5]' : 'bg-white border-[#1D1D1F]/15 text-[#1D1D1F]/70'
+          }`}>
+            <p className="text-sm mb-4">No projects match your current filter or search.</p>
+            <button
+              onClick={() => {
+                setActiveCategory('All');
+                setSearchQuery('');
+              }}
+              className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                isDark
+                  ? 'bg-violet-600/20 text-violet-300 border border-violet-500/30 hover:bg-violet-600/30'
+                  : 'bg-[#2A493C] text-white hover:bg-[#1E352C]'
+              }`}
+            >
+              Reset Filters
+            </button>
+          </div>
+        ) : (
         <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((p, i) => (
@@ -261,6 +281,7 @@ export default function Projects() {
             ))}
           </AnimatePresence>
         </motion.div>
+        )}
 
         {/* Modal */}
         <ProjectDetailsModal

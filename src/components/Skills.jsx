@@ -152,42 +152,45 @@ function TechCard({ cat, ci, colorStyle, shouldReduceMotion }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.65, delay: ci * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      animate={
-        shouldReduceMotion
-          ? {}
-          : {
-              y: isHovered ? -8 : [0, -6, 0],
-            }
-      }
-      transition={{
-        y: {
-          duration: isHovered ? 0.3 : floatDuration,
-          delay: isHovered ? 0 : floatDelay,
-          repeat: isHovered ? 0 : Infinity,
-          repeatType: 'reverse',
-          ease: 'easeInOut',
-        },
-      }}
       className="h-full [perspective:1000px]"
     >
       <motion.div
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        style={
+        animate={
           shouldReduceMotion
             ? {}
             : {
-                rotateX: springRotX,
-                rotateY: springRotY,
-                transformStyle: 'preserve-3d',
+                y: isHovered ? -8 : [0, -6, 0],
               }
         }
-        className={`relative glass rounded-2xl border border-white/8 h-full overflow-hidden transition-all duration-300 group shadow-lg ${
-          isHovered ? 'border-white/20' : ''
-        }`}
+        transition={{
+          y: {
+            duration: isHovered ? 0.3 : floatDuration,
+            delay: isHovered ? 0 : floatDelay,
+            repeat: isHovered ? 0 : Infinity,
+            repeatType: 'reverse',
+            ease: 'easeInOut',
+          },
+        }}
+        className="h-full"
       >
+        <motion.div
+          ref={cardRef}
+          onMouseMove={handleMouseMove}
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+          style={
+            shouldReduceMotion
+              ? {}
+              : {
+                  rotateX: springRotX,
+                  rotateY: springRotY,
+                  transformStyle: 'preserve-3d',
+                }
+          }
+          className={`relative glass rounded-2xl border h-full overflow-hidden transition-all duration-300 group shadow-lg ${
+            isHovered ? 'border-white/20' : 'border-white/8'
+          }`}
+        >
         {/* Dynamic cursor-following spotlight border glow */}
         <motion.div
           className="absolute -inset-[1px] rounded-2xl pointer-events-none transition-opacity duration-300 z-0"
@@ -262,6 +265,7 @@ function TechCard({ cat, ci, colorStyle, shouldReduceMotion }) {
             </div>
           </div>
         </div>
+        </motion.div>
       </motion.div>
     </motion.div>
   );

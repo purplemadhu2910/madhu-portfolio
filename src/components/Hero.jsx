@@ -380,7 +380,7 @@ export default function Hero() {
             <motion.div
               animate={{ y: [0, -7, 0] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -bottom-4 -right-6 rounded-2xl px-4 py-2.5 backdrop-blur-xl"
+              className="absolute -bottom-4 right-0 sm:-right-6 rounded-2xl px-4 py-2.5 backdrop-blur-xl"
               style={{ background: 'rgba(13,17,27,0.85)', border: '1px solid rgba(255,255,255,0.1)', boxShadow: '0 8px 32px rgba(0,0,0,0.4)' }}
             >
               <p className="text-[10px] uppercase tracking-wider" style={{ color: '#4b5563' }}>Currently</p>
@@ -391,7 +391,7 @@ export default function Hero() {
             <motion.div
               animate={{ y: [0, 7, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-              className="absolute -top-4 -left-6 rounded-2xl px-4 py-2.5 backdrop-blur-xl"
+              className="absolute -top-4 left-0 sm:-left-6 rounded-2xl px-4 py-2.5 backdrop-blur-xl"
               style={{ background: 'rgba(13,17,27,0.85)', border: '1px solid rgba(124,58,237,0.25)' }}
             >
               <p className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: '#a78bfa' }}>Parul University</p>

@@ -142,6 +142,45 @@
     background-clip: text;
   }
 
+  /* ── Section header ── */
+  .section-eyebrow {
+    @apply font-semibold tracking-[0.2em] uppercase text-violet-400 mb-3 block;
+    font-size: 0.75rem;
+  }
+  .section-title {
+    @apply font-bold text-[#f0f2f5] mb-5;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.6rem, 5.5vw, 4.2rem) !important;
+    letter-spacing: 0.01em;
+    text-shadow: 0 0 60px rgba(124,58,237,0.2);
+  }
+  .section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 auto 20px;
+    width: fit-content;
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(124,58,237,0.5));
+  }
+  .section-divider::after {
+    background: linear-gradient(90deg, rgba(34,211,238,0.5), transparent);
+  }
+  .section-divider span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #22d3ee);
+    box-shadow: 0 0 8px rgba(124,58,237,0.6);
+  }
+
   /* ── Shimmer border on hover ── */
   .hover-glow {
     position: relative;

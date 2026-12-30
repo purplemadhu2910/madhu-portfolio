@@ -19,14 +19,17 @@ export default function Contact() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('sending');
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID';
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID';
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY';
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || '';
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '';
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '';
+    const isPlaceholder = (val) => !val || /^your_/i.test(val.trim());
 
     try {
-      if (serviceId === 'YOUR_SERVICE_ID' || templateId === 'YOUR_TEMPLATE_ID' || publicKey === 'YOUR_PUBLIC_KEY') {
-        await new Promise((resolve) => setTimeout(resolve, 800));
-        setStatus('success');
+      if (isPlaceholder(serviceId) || isPlaceholder(templateId) || isPlaceholder(publicKey)) {
+        const subject = encodeURIComponent(`Portfolio Inquiry from ${form.name}`);
+        const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
+        window.location.href = `${personalInfo.socials.email.url}?subject=${subject}&body=${body}`;
+        setStatus('mailto');
         setForm({ name: '', email: '', message: '' });
         setTimeout(() => setStatus('idle'), 4000);
         return;
@@ -237,12 +240,15 @@ export default function Contact() {
               >
                 {status === 'sending' && <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
                 {status === 'success' && <FiCheck size={16} />}
+                {status === 'mailto' && <FiMail size={16} />}
                 {status === 'error' && <FiAlertCircle size={16} />}
                 {status === 'idle' && <FiSend size={16} />}
                 {status === 'sending'
                   ? 'Sending...'
                   : status === 'success'
                   ? 'Message Sent!'
+                  : status === 'mailto'
+                  ? 'Opening your email app...'
                   : status === 'error'
                   ? 'Failed — try sending email'
                   : 'Send Message'}

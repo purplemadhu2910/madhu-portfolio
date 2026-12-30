@@ -50,6 +50,7 @@ export default function Navbar() {
           href="#"
           onClick={(e) => {
             e.preventDefault();
+            setMobileMenuOpen(false);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           className="group flex items-center gap-2.5"
@@ -159,7 +160,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className={`md:hidden border-b px-6 py-5 ${
+            className={`md:hidden overflow-hidden border-b px-6 py-5 ${
               theme === 'dark'
                 ? 'bg-[#060912] border-white/10'
                 : 'bg-[#FAF8F5] border-[#1D1D1F]/10'

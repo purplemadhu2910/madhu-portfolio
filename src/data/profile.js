@@ -73,7 +73,7 @@ export const personalInfo = {
   },
 
   resume: {
-    url: "/madhushree_mandokar_resume.pdf",
-    filename: "Madhushree_Mandokar_Resume.pdf"
+    url: "/madhushree_mandokar_resume_.pdf",
+    filename: "madhushree_mandokar_resume_.pdf"
   }
 };
